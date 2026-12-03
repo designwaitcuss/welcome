@@ -12,7 +12,8 @@
    the pipe comes from the Focus pipeline (outputs/mymatrix/focus-map-2026-12-02/src-pipes.html).
    MyMatrix look (DESIGN.md): white page, Arial, ink text only, black glass tiles, blue for flows,
    dashed = a draft that is not set yet. Wells are the grey boxes, plates the white things in them.
-   Blurred = a week that opens in the first planning session. Edit this file, then run build.py. */
+   Blurred = a week that opens in the first planning session. Edit this file, then run build.py.
+   Workshops (Lauri, Dec 3): one a week in month 1 only, then async and by request. */
 :root{--ink:#151618;--go:#3d9558;--flow:#375eeb;--soft:#f5f5f6;--line:#e6e6e8;--dash:#9a9ca0;--off:#ececee;--trk:#efeff0;--wire:#9fa0a4;
   --plate-sh:0 0 0 .5px rgba(0,0,0,.08),0 1px 1px rgba(0,0,0,.05),0 3px 8px rgba(0,0,0,.05)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -48,6 +49,9 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
 .tile.app{box-shadow:0 1px 1.5px rgba(0,0,0,.22),0 4px 10px rgba(0,0,0,.1)}
 .tile.who{border-radius:50%}
 .tile.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.08)}
+.tile.sm{width:26px;height:26px;border-radius:7px}
+.tile.sm svg{width:15px;height:15px}
+.tile.who.sm{border-radius:50%}
 
 /* blue flow arrows */
 .arr{position:relative;flex:none;background:var(--flow)}
@@ -85,6 +89,9 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
 .months{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .month{padding:10px;display:flex;flex-direction:column;gap:6px}
 .stop{display:none}
+/* how the month runs: a workshop a week in month 1, async after it */
+.how{display:flex;align-items:center;gap:9px;margin:4px 4px 6px;font:700 15px/1.25 Arial,Helvetica,sans-serif}
+.how > span:last-child{text-wrap:balance}
 .wk{display:flex;align-items:baseline;gap:12px;min-height:48px;padding:14px;border-radius:10px;background:#fff;box-shadow:var(--plate-sh)}
 .wk b{flex:none;width:58px;font:700 14.5px/1.3 Arial,Helvetica,sans-serif}
 .wk span{font-size:15px;line-height:1.3}
@@ -154,6 +161,7 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
     <symbol id="g-coins" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7.5" rx="6.5" ry="3"/><path d="M5.5 7.5V12c0 1.7 2.9 3 6.5 3s6.5-1.3 6.5-3V7.5"/><path d="M5.5 12v4.5c0 1.7 2.9 3 6.5 3s6.5-1.3 6.5-3V12"/></g></symbol>
     <symbol id="g-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4L16.8 4.2a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L8.5 18.5z"/><path d="M14.8 6.2l3 3"/></g></symbol>
     <symbol id="g-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h5"/></g></symbol>
+    <symbol id="g-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-5l-4.5 4v-4H7a2.5 2.5 0 0 1-2.5-2.5z"/></g></symbol>
     <symbol id="g-out" viewBox="0 0 12 12"><path d="M4 2.5h5.5V8M9.2 2.8L2.8 9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
@@ -196,7 +204,7 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
   <!-- 2. the 12 weeks. Week 1 and week 12 are open, the rest is blurred until the planning session.
        The two stops in between and every blurred title are Claude's draft, not set with Hamza yet. -->
   <section id="weeks">
-    <h2>12 weeks, one workshop with me every week</h2>
+    <h2>12 weeks, with a workshop every week in month 1</h2>
     <div class="vis">
       <div class="pipe" role="img" aria-label="12 weeks. Draft stops, fake door live, pre-orders open, first paying customer">
         <span class="you">You</span>
@@ -218,6 +226,7 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
       <div class="months">
         <div class="well month">
           <div class="stop"><i></i>Fake door live</div>
+          <div class="how"><span class="tile who sm"><img src="data:image/webp;base64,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" alt="Lauri"></span><span>A workshop with me every week</span></div>
           <div class="wk open"><b>Week 1</b><span>Your buyer, your product, your price</span></div>
           <div class="wk" aria-hidden="true"><b>Week 2</b><span class="bl">The product in pictures</span></div>
           <div class="wk" aria-hidden="true"><b>Week 3</b><span class="bl">The page and the Buy button</span></div>
@@ -225,6 +234,7 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
         </div>
         <div class="well month">
           <div class="stop"><i></i>Pre-orders open</div>
+          <div class="how"><span class="tile glass sm"><svg><use href="#g-chat"/></svg></span><span>Async, workshops by request</span></div>
           <div class="wk" aria-hidden="true"><b>Week 5</b><span class="bl">Who clicked Buy</span></div>
           <div class="wk" aria-hidden="true"><b>Week 6</b><span class="bl">A second door, one thing changed</span></div>
           <div class="wk" aria-hidden="true"><b>Week 7</b><span class="bl">Talk to the people who clicked</span></div>
@@ -232,6 +242,7 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
         </div>
         <div class="well month">
           <div class="stop end"><i></i>First paying customer</div>
+          <div class="how"><span class="tile glass sm"><svg><use href="#g-chat"/></svg></span><span>Async, workshops by request</span></div>
           <div class="wk" aria-hidden="true"><b>Week 9</b><span class="bl">What one unit costs you</span></div>
           <div class="wk" aria-hidden="true"><b>Week 10</b><span class="bl">More people to the page</span></div>
           <div class="wk" aria-hidden="true"><b>Week 11</b><span class="bl">The people who said yes</span></div>
