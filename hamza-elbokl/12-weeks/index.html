@@ -8,12 +8,6 @@
 <meta property="og:title" content="Hamza, your first 12 weeks">
 <meta name="description" content="Everything from our Dec 3 call in one place">
 <style>
-/* Hamza Elbokl's page after the Dec 3 call. Base: Kornelija's week page (welcome/kornelija-keteriute/week-1),
-   the pipe comes from the Focus pipeline (outputs/mymatrix/focus-map-2026-12-02/src-pipes.html).
-   MyMatrix look (DESIGN.md): white page, Arial, ink text only, black glass tiles, blue for flows,
-   dashed = a draft that is not set yet. Wells are the grey boxes, plates the white things in them.
-   Blurred = a week that opens in the first planning session. Edit this file, then run build.py.
-   Workshops (Lauri, Dec 3): one a week in month 1 only, then async and by request. */
 :root{--ink:#151618;--go:#3d9558;--flow:#375eeb;--soft:#f5f5f6;--line:#e6e6e8;--dash:#9a9ca0;--off:#ececee;--trk:#efeff0;--wire:#9fa0a4;
   --plate-sh:0 0 0 .5px rgba(0,0,0,.08),0 1px 1px rgba(0,0,0,.05),0 3px 8px rgba(0,0,0,.05)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -38,10 +32,8 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
 .btn:hover{background:#2c2d31}
 .btn:active{transform:scale(.97)}
 .btn svg{width:13px;height:13px}
-/* a week that is not open yet */
 .bl{display:inline-block;filter:blur(5px);user-select:none;-webkit-user-select:none}
 
-/* tiles: a line glyph on the black glass, the pebble as the app icon, Lauri as a round photo */
 .tile{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:10px;overflow:hidden}
 .tile svg{width:22px;height:22px}
 .tile img{display:block;width:100%;height:100%;object-fit:cover}
@@ -53,12 +45,10 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
 .tile.sm svg{width:15px;height:15px}
 .tile.who.sm{border-radius:50%}
 
-/* blue flow arrows */
 .arr{position:relative;flex:none;background:var(--flow)}
 .arr.right{height:1.5px;width:30px;align-self:center;margin:0 8px}
 .arr.right::after{content:'';position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-left:7px solid var(--flow);border-top:5px solid transparent;border-bottom:5px solid transparent}
 
-/* 1. the four steps before week 1: a wire from the ink dot through one plate per step */
 .steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:16px 16px 16px 46px}
 .steps::before{content:'';position:absolute;left:16px;top:48px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
 .step{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 16px 16px}
@@ -73,7 +63,6 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
 .step .btn{margin-top:auto;align-self:stretch}
 .step p + .btn{margin-top:10px}
 
-/* 2. the 12 weeks: one pipe, one segment a week, three stops. The stops in between are dashed, a draft */
 .pipe{position:relative;margin-top:86px;padding-right:13px}
 .cells{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;height:36px}
 .cell{position:relative;display:block;height:16px}
@@ -89,7 +78,6 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
 .months{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .month{padding:10px;display:flex;flex-direction:column;gap:6px}
 .stop{display:none}
-/* how the month runs: a workshop a week in month 1, async after it */
 .how{display:flex;align-items:center;gap:9px;margin:4px 4px 6px;font:700 15px/1.25 Arial,Helvetica,sans-serif}
 .how > span:last-child{text-wrap:balance}
 .wk{display:flex;align-items:baseline;gap:12px;min-height:48px;padding:14px;border-radius:10px;background:#fff;box-shadow:var(--plate-sh)}
@@ -99,7 +87,6 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
 .wk.open span{font-weight:700}
 .note{margin-top:22px;text-align:center;font:700 16px/1.35 Arial,Helvetica,sans-serif}
 
-/* 3. the fake door test */
 .fd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;padding:16px}
 .fd .plate{padding:18px;display:flex;flex-direction:column;gap:16px}
 .fd b{margin-top:auto;font:700 17px/1.28 Arial,Helvetica,sans-serif;letter-spacing:-.01em;text-wrap:balance}
@@ -119,7 +106,6 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
 .bars div{display:flex;flex-direction:column;gap:6px;font:700 13.5px/1 Arial,Helvetica,sans-serif}
 .bars i{display:block;height:10px;border-radius:5px;background:var(--flow)}
 
-/* 4. nine months: three plans, a benchmark at the end of each */
 .road{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;padding:16px}
 .plan{padding:20px 18px;display:flex;flex-direction:column;gap:10px}
 .plan.first{box-shadow:0 0 0 2px var(--ink),0 3px 8px rgba(0,0,0,.05)}
@@ -133,14 +119,12 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
   .hero{padding-top:40px}
   section{margin-top:88px}
   .vis{margin-top:24px}
-  /* the wire runs down */
-  .steps{grid-template-columns:1fr;gap:14px;padding:34px 12px 12px}
+    .steps{grid-template-columns:1fr;gap:14px;padding:34px 12px 12px}
   .steps::before{left:26px;top:12px}
   .step::before,.step:first-child::before{right:auto;left:18.6px;top:auto;bottom:100%;width:0;height:14px;border-top:0;border-left:.8px solid var(--wire)}
   .step:first-child::before{height:12px}
   .st-top{margin-bottom:2px}
-  /* the pipe keeps its three stops, the names move into the months */
-  .pipe{margin-top:56px}
+    .pipe{margin-top:56px}
   .flag{display:none}
   .months{grid-template-columns:1fr}
   .stop{display:flex;align-items:center;gap:9px;margin:8px 6px 6px;font:700 16px/1.25 Arial,Helvetica,sans-serif}
@@ -157,8 +141,7 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- line glyphs in the Focus pipeline's hand -->
-    <symbol id="g-coins" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7.5" rx="6.5" ry="3"/><path d="M5.5 7.5V12c0 1.7 2.9 3 6.5 3s6.5-1.3 6.5-3V7.5"/><path d="M5.5 12v4.5c0 1.7 2.9 3 6.5 3s6.5-1.3 6.5-3V12"/></g></symbol>
+        <symbol id="g-coins" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7.5" rx="6.5" ry="3"/><path d="M5.5 7.5V12c0 1.7 2.9 3 6.5 3s6.5-1.3 6.5-3V7.5"/><path d="M5.5 12v4.5c0 1.7 2.9 3 6.5 3s6.5-1.3 6.5-3V12"/></g></symbol>
     <symbol id="g-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4L16.8 4.2a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L8.5 18.5z"/><path d="M14.8 6.2l3 3"/></g></symbol>
     <symbol id="g-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h5"/></g></symbol>
     <symbol id="g-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-5l-4.5 4v-4H7a2.5 2.5 0 0 1-2.5-2.5z"/></g></symbol>
@@ -173,8 +156,7 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
     <h1>Hamza, 12 weeks to your first paying customer</h1>
   </div>
 
-  <!-- 1. what happens before week 1, in Lauri's order: pay, NDA, intake, planning session -->
-  <section id="start">
+    <section id="start">
     <h2>4 steps before week 1</h2>
     <ol class="vis well steps">
       <li class="plate step">
@@ -201,9 +183,7 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
     </ol>
   </section>
 
-  <!-- 2. the 12 weeks. Week 1 and week 12 are open, the rest is blurred until the planning session.
-       The two stops in between and every blurred title are Claude's draft, not set with Hamza yet. -->
-  <section id="weeks">
+    <section id="weeks">
     <h2>12 weeks, with a workshop every week in month 1</h2>
     <div class="vis">
       <div class="pipe" role="img" aria-label="12 weeks. Draft stops, fake door live, pre-orders open, first paying customer">
@@ -253,8 +233,7 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
     </div>
   </section>
 
-  <!-- 3. the fake door test, the way Lauri described it on the call. No numbers, the bars only show the idea -->
-  <section id="door">
+    <section id="door">
     <h2>The fake door test, people click Buy before the product exists</h2>
     <div class="vis well fd">
       <div class="plate">
@@ -274,8 +253,7 @@ h2{font:700 clamp(26px,3.4vw,36px)/1.12 Arial,Helvetica,sans-serif;letter-spacin
     </div>
   </section>
 
-  <!-- 4. nine months. Plan 1 is what Lauri said on the call. The two blurred benchmarks are from his own road (Dec 3), not set with Hamza -->
-  <section id="road">
+    <section id="road">
     <h2>9 months, 3 plans, one benchmark at the end of each</h2>
     <div class="vis well road">
       <div class="plate plan first"><span>Weeks 1 to 12</span><b>First paying customer</b></div>
